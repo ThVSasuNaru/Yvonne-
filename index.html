@@ -160,5 +160,44 @@ footer {
   YVONNE © 2026 · Where ideas connect. Where people create.
 </footer>
 
+<section style="max-width:500px;margin:40px auto;padding:25px;background:#171A30;border:1px solid #292B43;border-radius:15px;color:#F7F5FF;font-family:Arial">
+  <h2 style="margin-bottom:15px">Your YVONNE Account</h2>
+  <input id="yv-email" type="email" placeholder="Email address" style="width:100%;padding:12px;margin:8px 0;background:#0B0D1A;color:white;border:1px solid #292B43;border-radius:8px">
+  <input id="yv-password" type="password" placeholder="Password" style="width:100%;padding:12px;margin:8px 0;background:#0B0D1A;color:white;border:1px solid #292B43;border-radius:8px">
+  <button onclick="yvSignUp()">Create account</button>
+  <button onclick="yvLogin()">Log in</button>
+  <button onclick="yvLogout()">Log out</button>
+  <p id="yv-message" style="margin-top:15px;color:#B7A2FF"></p>
+</section>
+
+<script>
+const yvSupabase = window.supabase.createClient(
+  window.YVONNE_SUPABASE_URL,
+  window.YVONNE_SUPABASE_PUBLISHABLE_KEY
+);
+
+async function yvSignUp() {
+  const email = document.getElementById('yv-email').value;
+  const password = document.getElementById('yv-password').value;
+  const { error } = await yvSupabase.auth.signUp({email, password});
+  document.getElementById('yv-message').textContent =
+    error ? error.message : 'Account request received. Check your email for confirmation.';
+}
+
+async function yvLogin() {
+  const email = document.getElementById('yv-email').value;
+  const password = document.getElementById('yv-password').value;
+  const { error } = await yvSupabase.auth.signInWithPassword({email, password});
+  document.getElementById('yv-message').textContent =
+    error ? error.message : 'Welcome to YVONNE!';
+}
+
+async function yvLogout() {
+  const { error } = await yvSupabase.auth.signOut();
+  document.getElementById('yv-message').textContent =
+    error ? error.message : 'You have logged out.';
+}
+</script>
+
 </body>
 </html>
